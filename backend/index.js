@@ -29,7 +29,9 @@ const corsOptions = {
 };
 app.use(cors(corsOptions));
 
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }
+}));
 
 // Rate Limiting: 100 requests per 15 minutes
 const limiter = rateLimit({
